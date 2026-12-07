@@ -24,13 +24,10 @@ jobs:
     with:
       branches: |
         nixos-unstable
-        nixos-unstable-small
         nixpkgs-unstable
+        nixpkgs-26.11
+        nixos-26.11
         nixos-26.05
-        nixos-26.05-small
-        nixpkgs-26.05-darwin
-      exclude: |
-        fix-gnome-initial-setup
       upstream: https://github.com/NixOS/nixpkgs.git
 
   periodic-rebase:

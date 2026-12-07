@@ -25,6 +25,7 @@ jobs:
       exclude: |
         fix-gnome-initial-setup
         master
+        mg-troglobit
       upstream: https://github.com/NixOS/nixpkgs.git
 
   periodic-rebase:
