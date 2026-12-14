@@ -267,7 +267,7 @@ in
         lib.optionals
           (
             config.services.gnome.gnome-initial-setup.enable
-            && lib.versionOlder config.system.stateVersion "27.05"
+            && lib.versionOlder config.system.stateVersion "26.11"
           )
           [
             # Create stamp file for gnome-initial-setup to prevent it starting in GDM.
