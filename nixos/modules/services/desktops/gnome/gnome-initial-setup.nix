@@ -101,7 +101,7 @@ in
       ++
         lib.optional
           (
-            (lib.versionAtLeast config.system.stateVersion "27.05")
+            (lib.versionAtLeast config.system.stateVersion "26.11")
             && (
               builtins.elem "account" cfg.settings.pages.skip || builtins.elem "password" cfg.settings.pages.skip
             )
@@ -119,7 +119,7 @@ in
         # On systems before 27.05, GNOME Initial Setup is unable to start due to the existence of
         # /run/gdm/gdm.ran-initial-setup. This module only provides configuration to preserve the
         # previous behaviour of vendor.conf in case the user explicitly removes this file.
-        assertion = config.users.mutableUsers || (lib.versionOlder config.system.stateVersion "27.05");
+        assertion = config.users.mutableUsers || (lib.versionOlder config.system.stateVersion "26.11");
         message = ''
           To function correctly, `services.gnome.gnome-initial-setup.enable`
           requires `users.mutableUsers = true`. GNOME Initial Setup does not
@@ -133,7 +133,7 @@ in
     services.gnome.gnome-initial-setup.settings = {
       pages = {
         skip =
-          if lib.versionOlder config.system.stateVersion "27.05" then
+          if lib.versionOlder config.system.stateVersion "26.11" then
             [
               "account"
               "software"
